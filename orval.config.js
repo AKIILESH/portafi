@@ -5,6 +5,7 @@ export default {
     output: {
       target: './src/api/generated.ts',
       client: 'react-query',
+      esm: true,
       override: {
         mutator: {
           path: './src/api/api-instance.ts',

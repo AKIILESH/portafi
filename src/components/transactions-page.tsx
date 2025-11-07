@@ -1,5 +1,6 @@
 // src/components/transactions-page.tsx
 import { useState, useMemo } from 'react';
+import { BrowserRouter } from 'react-router-dom';
 import { usePortfolioStore } from '../stores/portfolio-store';
 import { Button } from './ui/button';
 import { Input } from './ui/input';

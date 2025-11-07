@@ -9,4 +9,13 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
+  build: {
+    target: 'esnext',
+    outDir: 'dist',
+  },
+  esbuild: {
+    supported: {
+      'top-level-await': true
+    },
+  }
 })
