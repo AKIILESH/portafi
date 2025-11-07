@@ -1,0 +1,105 @@
+# src/api/openapi.yaml
+openapi: 3.0.0
+info:
+  title: Stock API
+  version: 1.0.0
+  description: Live stock price API
+servers:
+  - url: https://www.alphavantage.co
+    description: Alpha Vantage API
+
+paths:
+  /query:
+    get:
+      operationId: getStockQuote
+      summary: Get stock quote
+      parameters:
+        - name: function
+          in: query
+          required: true
+          schema:
+            type: string
+            enum: [GLOBAL_QUOTE]
+        - name: symbol
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: apikey
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StockQuote'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+components:
+  schemas:
+    StockQuote:
+      type: object
+      properties:
+        'Global Quote':
+          $ref: '#/components/schemas/QuoteData'
+        'Information':
+          type: string
+        'Note':
+          type: string
+        'Error Message':
+          type: string
+      additionalProperties: true
+
+    QuoteData:
+      type: object
+      properties:
+        '01. symbol':
+          type: string
+        '02. open':
+          type: string
+        '03. high':
+          type: string
+        '04. low':
+          type: string
+        '05. price':
+          type: string
+        '06. volume':
+          type: string
+        '07. latest trading day':
+          type: string
+        '08. previous close':
+          type: string
+        '09. change':
+          type: string
+        '10. change percent':
+          type: string
+      required:
+        - '01. symbol'
+        - '05. price'
+        - '09. change'
+        - '10. change percent'
+
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+        code:
+          type: integer
